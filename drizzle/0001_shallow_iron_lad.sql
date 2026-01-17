@@ -1,0 +1,21 @@
+CREATE TABLE `price_alerts` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`userId` int NOT NULL,
+	`originCode` varchar(3) NOT NULL,
+	`originName` varchar(255) NOT NULL,
+	`destinationCode` varchar(3) NOT NULL,
+	`destinationName` varchar(255) NOT NULL,
+	`departureDate` varchar(10) NOT NULL,
+	`returnDate` varchar(10),
+	`targetPrice` decimal(10,2) NOT NULL,
+	`currency` varchar(3) NOT NULL DEFAULT 'USD',
+	`adults` int NOT NULL DEFAULT 1,
+	`travelClass` varchar(20) DEFAULT 'ECONOMY',
+	`isActive` boolean NOT NULL DEFAULT true,
+	`lastCheckedPrice` decimal(10,2),
+	`lastCheckedAt` timestamp,
+	`triggeredAt` timestamp,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `price_alerts_id` PRIMARY KEY(`id`)
+);
